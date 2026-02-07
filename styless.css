@@ -1,0 +1,414 @@
+:root {
+  --primary: #f5f5f5;
+  --secondary: #e0e0e0;
+  --accent: #d4af37;
+  --highlight: #b8922c;
+  --text: #333333;
+  --button: #d4af37;
+  --header-height: 70px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+  background: var(--primary);
+  color: var(--text);
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ===== Header ===== */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: var(--secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+header .logo img{width:100px;}
+
+
+
+header nav a {
+  margin-left: 1.5rem;
+  font-weight: 500;
+}
+
+.menu-toggle { display: none; cursor: pointer; font-size: 1.5rem; }
+
+/* ===== Slider ===== */
+.slider {
+  margin-top: var(--header-height);
+  width: 100%;
+  height: 80vh;
+  max-height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:opacity 1s ease;
+  z-index:0;
+}
+
+.slide.active { opacity:1; z-index:1; }
+.slide img { width:100%; height:100%; object-fit:cover; display:block; }
+.slide-text {
+  position:absolute;
+  bottom:15%;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  color:#fff;
+  background:rgba(0,0,0,0.4);
+  padding:1rem 2rem;
+  border-radius:10px;
+  font-size:1.5rem;
+  max-width:80%;
+}
+
+/* ===== Sections ===== */
+section {
+  padding:5rem 2rem;
+  opacity:0;
+  transform:translateY(50px);
+  transition:all 1s ease;
+}
+
+section.visible { opacity:1; transform:translateY(0); }
+section:nth-of-type(even){ background: var(--secondary); }
+
+h2{ font-size:2rem; text-align:center; margin-bottom:2rem; color:var(--accent); }
+p{ text-align:center; max-width:800px; margin:0 auto 1.5rem; }
+
+section  #gallery{
+display: flex;
+justify-content: center;
+align-items: center;
+ }
+
+ .gallery-container img {
+  width:250px;
+  height:230px;
+  border-radius:20%;
+  object-fit:cover;
+  margin-bottom:0.8rem;
+
+ }
+ 
+
+ /* ===== Nossa História ===== */
+#history {
+  text-align: center;
+}
+
+#history .section-image {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 15px;
+  margin-top: 2rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+
+/* ===== Notícias ===== */
+#news-container {
+  max-width:1000px;
+  margin:0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.5rem;
+  justify-content:center;
+  
+}
+
+.news-item {
+  background:#fff;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  width:300px;
+  display:flex;
+  flex-direction:column;
+  transition:transform 0.3s;
+}
+
+.news-item:hover { transform:translateY(-5px); }
+.news-item img { width:100%; height:180px; object-fit:cover; }
+.news-content {
+  padding:1rem;
+  display:flex;
+  flex-direction:column;
+  gap:0.5rem;
+}
+.news-date {
+  background:var(--accent);
+  color:#fff;
+  padding:0.2rem 0.6rem;
+  border-radius:5px;
+  font-size:0.85rem;
+  align-self:flex-start;
+  
+}
+
+/* ===== Depoimentos ===== */
+.testimonials-container {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:1.5rem;
+}
+
+.testimonial {
+  background: var(--primary);
+  padding:1.5rem;
+  border-radius:10px;
+  width:350px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:justify;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.testimonial img {
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:0.8rem;
+}
+
+.testimonial:hover {
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(212,175,55,0.3);
+}
+
+/* ===== Form ===== */
+form {
+  max-width:500px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+
+form input, form textarea {
+  padding:0.8rem;
+  border-radius:5px;
+  border:1px solid #ccc;
+  font-size:1rem;
+}
+
+form button {
+  background:var(--button);
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  padding:0.8rem;
+  transition:0.3s;
+}
+
+form button:hover { background:var(--highlight); }
+
+/* ===== Painel Admin ===== */
+#admin-form {
+  display:none;
+  max-width:500px;
+  margin:2rem auto;
+  padding:2rem;
+  background:#fff;
+  border:1px solid #ccc;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  flex-direction:column;
+  gap:1rem;
+}
+
+#admin-form h3 {
+  text-align:center;
+  margin-bottom:1rem;
+  color:var(--accent);
+}
+
+#admin-form label {
+  font-weight:500;
+  margin-bottom:0.3rem;
+}
+
+#admin-form input, #admin-form textarea {
+  padding:0.8rem;
+  border-radius:6px;
+  border:1px solid #ccc;
+  font-size:1rem;
+}
+
+#admin-form button {
+  background:#b8922c;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  padding:0.6rem;
+  border-radius:6px;
+  transition:0.3s;
+}
+
+#admin-form button:hover { background:#b8922c; }
+
+/* ===== Botão Admin Flutuante ===== */
+#admin-login-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 1001;
+  transition: transform 0.3s, background 0.3s;
+}
+
+#admin-login-icon:hover {
+  background: var(--highlight);
+  transform: scale(1.1);
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align:center;
+  padding:2rem 1rem;
+  background:var(--secondary);
+  color:var(--text);
+}
+
+footer .socials {
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  margin-top:1rem;
+}
+
+footer .socials a {
+  color:var(--accent);
+  font-size:2rem;
+  transition:transform 0.3s, color 0.3s;
+}
+
+footer .socials a:hover {
+  color:var(--highlight);
+  transform:translateY(-5px);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width:768px){
+  header nav {
+    display:none;
+    flex-direction:column;
+    background:var(--secondary);
+    position:absolute;
+    top:var(--header-height);
+    right:0;
+    width:200px;
+    padding:1rem;
+    border-radius:0 0 0 10px;
+  }
+
+  .gallery-container img {
+  width:100%;
+  height:230px;
+  border-radius:20%;
+  object-fit:cover;
+  margin-bottom:0.8rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+ }
+
+  header nav.active { display:flex; }
+  .menu-toggle { display:block; }
+  .slide-text{ font-size:1.2rem; padding:0.8rem 1.5rem; }
+  .testimonials-container, .gallery-container { flex-direction:column; align-items:center; }
+  #admin-form { width:90%; padding:1rem; }
+  .news-item, .testimonial { width:90%; }
+}
+
+/* ===== Botão Deletar (visível apenas para admin) ===== */
+.delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #b8922c;
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 6px 8px;
+  display: none; /* escondido por padrão */
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: #927012;
+  transform: scale(1.1);
+}
+
+.news-item, .testimonial {
+  position: relative;
+}
+
+/* ===== Mostra botão apenas se JS habilitar ===== */
+.news-item .delete-btn.active,
+.testimonial .delete-btn.active {
+  display: block;
+}
+.delete-btn {
+  background: #927012;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1rem;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.delete-btn:hover {
+  background: #58440a;
+  transform: scale(1.1);
+}

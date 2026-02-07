@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="description" content="Célula da Igreja - Um lugar de fé e comunhão. Junte-se a nós em oração e fellowship.">
+<meta name="theme-color" content="#2c5aa0">
+<title>Célula da Igreja - Fé e Comunhão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="logo"><img class= "img-logo" src="assets/logo.png" alt="Célula 2"></div>
+  <nav>
+    <a href="#slider">Início</a>
+    <a href="#history">Nossa História</a>
+    <a href="#testimonials">Testemunhos</a>
+    <a href="#gallery">Galeria</a>
+    <a href="#prayer">Contato</a>
+    <a href="#news">Notícias</a>
+    <a href="#prayer">Pedido de Oração</a>
+  </nav>
+  <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+</header>
+
+<!-- ===== Slider ===== -->
+<section id="slider" class="slider">
+  <div class="slide active">
+    <img src="assets/celula4.jpg" alt="Célula 2">
+    <div class="slide-text">
+      <h2>Bem-vindo à Célula</h2>
+      <p>Um lugar de fé e comunhão</p>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="assets/celula5.jpg" alt="Célula 1">
+    <div class="slide-text">
+      <h2>Junte-se a nós</h2>
+      <p>Compartilhe momentos especiais</p>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="assets/celula6.jpg" alt="Célula 1">
+    <div class="slide-text">
+      <h2>Junte-se a nós</h2>
+      <p>Compartilhe momentos especiais</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Nossa História ===== -->
+<section id="history">
+  <h2>Nossa História</h2>
+  <p>A Célula da Igreja existe para unir pessoas a Jesus, fortalecendo a fé por meio da oração e da comunhão. Somos uma comunidade viva, que caminha junta, compartilha a Palavra, adora a Deus e constrói relacionamentos que edificam e transformam..</p>
+  <div class="history-content">
+    <img src="assets/celula4.jpg" alt="Nossa História" class="section-image">
+    <div class="history-stats">
+      <div class="stat-item">
+        <h3>5+</h3>
+        <p>Anos de Ministério</p>
+      </div>
+      <div class="stat-item">
+        <h3>50+</h3>
+        <p>Vidas Transformadas</p>
+      </div>
+      <div class="stat-item">
+        <h3>100+</h3>
+        <p>Orações Atendidas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Depoimentos ===== -->
+<section id="testimonials">
+  <h2>Testemunhos</h2>
+  <div class="testimonials-container">
+    <!-- Depoimentos carregados via JS -->
+  </div>
+</section>
+
+<!-- ===== Galeria ===== -->
+<section id="gallery">
+  <h2>Galeria</h2>
+  <div class="gallery-container">
+    <img src="assets/celula1.png" alt="Galeria 1">
+    <img src="assets/celula2.jpg" alt="Galeria 2">
+    <img src="assets/celula3.jpeg" alt="Galeria 3">
+    <img src="assets/celula4.jpg" alt="Galeria 4">
+    <img src="assets/celula5.jpg" alt="Galeria 5">
+  </div>
+</section>
+
+<!-- ===== Notícias ===== -->
+<section id="news">
+  <h2>Últimas Notícias</h2>
+  <div id="news-container"></div>
+</section>
+
+<!-- ===== Pedido de Oração ===== -->
+<section id="prayer">
+  <h2>Pedido de Oração</h2>
+  <p>Compartilhe conosco seus pedidos de oração. Nossa equipe estará intercedendo por você.</p>
+  <form id="prayerForm" action="https://formcarry.com/s/iSQDIsbTRcx" method="POST">
+    <input type="text" name="name" id="name" placeholder="Seu Nome" required>
+    <input type="email" name="email" id="email" placeholder="Seu Email" required>
+    <textarea name="prayer" id="prayerText" placeholder="Compartilhe seu pedido de oração conosco..." rows="5" required></textarea>
+    <button type="submit" class="ripple">
+      <i class="fas fa-paper-plane"></i>
+      Enviar Pedido
+    </button>
+  </form>
+</section>
+
+<!-- ===== Botão Admin Flutuante ===== -->
+<div id="admin-login-icon"><i class="fas fa-user-shield"></i></div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="footer-container">
+    
+    <div class="socials">
+      <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="mailto:simpo.mendes@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://wa.me/5511999999999" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p>&copy; 2025 Célula Atos 2 CG Guarulhos. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ===== Painel Admin ===== -->
+<div id="admin-form">
+  <button id="close-admin"><i class="fas fa-times"></i></button>
+  <h3>Adicionar Conteúdo</h3>
+  
+  <h4>Notícias</h4>
+  <input type="text" id="news-title" placeholder="Título Notícia">
+  <input type="date" id="news-date">
+  <textarea id="news-content" placeholder="Conteúdo Notícia"></textarea>
+  <input type="file" id="news-image-upload" accept="image/*">
+  <button id="add-news" class="ripple">Adicionar Notícia</button>
+
+  <h4>Testemunhos</h4>
+  <input type="text" id="testimonial-name" placeholder="Nome do Depoente">
+  <textarea id="testimonial-text" placeholder="Depoimento"></textarea>
+  <input type="file" id="testimonial-image-upload" accept="image/*">
+  <button id="add-testimonial" class="ripple">Adicionar Depoimento</button>
+</div>
+
+<!-- ===== FIREBASE SDKS ===== -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- ===== Script do Site ===== -->
+<script src="scripts.js"></script>
+</body>
+</html>

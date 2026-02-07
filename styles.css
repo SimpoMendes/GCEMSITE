@@ -1,0 +1,1290 @@
+/* ============================= */
+/* VARIÁVEIS GLOBAIS (CSS ROOT) */
+/* ============================= */
+:root {
+  --primary: #ffffff;
+  --secondary: #f8f9fa;
+  --tertiary: #e9ecef;
+  --accent: #2c5aa0;
+  --accent-light: #4a7bc8;
+  --accent-dark: #1e3d6f;
+  --gold: #c9a96e;
+  --gold-light: #d4b578;
+  --text-primary: #2c3e50;
+  --text-secondary: #6c757d;
+  --text-light: #adb5bd;
+  --shadow-light: rgba(0, 0, 0, 0.08);
+  --shadow-medium: rgba(0, 0, 0, 0.15);
+  --shadow-heavy: rgba(0, 0, 0, 0.25);
+  --border-radius: 12px;
+  --border-radius-lg: 20px;
+  --header-height: 80px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Otimizações de performance */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Prevenção de overflow horizontal */
+body {
+  overflow-x: hidden;
+}
+
+/* Otimização para touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .gallery-container img:hover,
+  .news-item:hover,
+  .testimonial:hover,
+  .stat-item:hover {
+    transform: none;
+  }
+}
+
+/* ============================= */
+/* RESET GLOBAL E CONFIGURAÇÕES */
+/* ============================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Faz com que padding e border não aumentem o tamanho total dos elementos */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  scroll-behavior: smooth;
+  background: var(--primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* Remove sublinhado de links e herda cor do texto */
+a { 
+  text-decoration: none; 
+  color: inherit; 
+}
+
+/* ============================= */
+/* ===== HEADER (CABEÇALHO) ==== */
+/* ============================= */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3rem;
+  z-index: 1000;
+  box-shadow: 0 2px 20px var(--shadow-light);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: var(--transition);
+}
+
+header .logo img {
+  width: 120px;
+  height: auto;
+  transition: var(--transition);
+}
+
+header .logo img:hover {
+  transform: scale(1.05);
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+header nav a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: var(--transition);
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transition: width 0.3s ease;
+}
+
+header nav a:hover::after {
+  width: 100%;
+}
+
+header nav a:hover {
+  color: var(--accent);
+}
+
+/* Ícone de menu (aparece no mobile) */
+.menu-toggle { 
+  display: none; /* Esconde no desktop */
+  cursor: pointer; /* Mostra que é clicável */
+  font-size: 1.5rem; /* Tamanho do ícone */
+}
+
+/* ============================= */
+/* ===== SLIDER (CARROSSEL) ==== */
+/* ============================= */
+.slider {
+  margin-top: var(--header-height);
+  width: 100vw;
+  height: calc(100vh - var(--header-height));
+  position: relative;
+  overflow: hidden;
+  margin-left: calc(-50vw + 50%);
+  z-index: 1;
+}
+
+/* Cada slide individual */
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+  z-index: 1;
+}
+
+/* Slide ativo visível */
+.slide.active { 
+  opacity: 1;
+  z-index: 2;
+}
+
+.slide img {
+  width: 100vw;
+  height: calc(100vh - var(--header-height));
+  object-fit: cover;
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.slide-text {
+  position: absolute;
+  display:none;
+  align-items: center;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 2;
+  max-width: 90%;
+  
+}
+
+.slide-text h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.slide-text p {
+  font-size: 1.3rem;
+  margin: 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+/* ============================= */
+/* ===== SEÇÕES GERAIS ========= */
+/* ============================= */
+section {
+  padding: 6rem 0;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+
+section > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+
+/* Quando a seção está visível (via JavaScript), aparece suavemente */
+section.visible { 
+  opacity: 1; 
+  transform: translateY(0); 
+}
+
+/* Alterna a cor de fundo a cada seção par (para contraste visual) */
+section:nth-of-type(even){ 
+  background: var(--secondary); 
+}
+
+h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--text-primary);
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 2px;
+}
+
+p {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Container da galeria dentro da section */
+section #gallery {
+  display: flex; /* Usa flexbox para organizar imagens */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Alinha verticalmente */
+}
+
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.gallery-container img {
+  width: 100%;
+  height: 300px;
+  border-radius: var(--border-radius);
+  object-fit: cover;
+  transition: var(--transition);
+  box-shadow: 0 8px 25px var(--shadow-light);
+  cursor: pointer;
+}
+
+.gallery-container img:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 40px var(--shadow-medium);
+}
+
+/* ============================= */
+/* ===== NOSSA HISTÓRIA ======== */
+/* ============================= */
+#history {
+  text-align: center;
+}
+
+.history-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+#history .section-image {
+  width: 100%;
+  max-width: 500px;
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 15px 35px var(--shadow-medium);
+  transition: var(--transition);
+}
+
+#history .section-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 40px var(--shadow-heavy);
+}
+
+.history-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.stat-item {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 25px var(--shadow-light);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: var(--transition);
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px var(--shadow-medium);
+}
+
+.stat-item h3 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 0.5rem 0;
+  font-family: 'Playfair Display', serif;
+}
+
+.stat-item p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ============================= */
+/* ===== NOTÍCIAS ============== */
+/* ============================= */
+#news-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.news-item {
+  background: var(--primary);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 8px 25px var(--shadow-light);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.news-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px var(--shadow-medium);
+}
+
+/* Imagem de capa da notícia */
+.news-item img { 
+  width: 100%; 
+  height: 180px; 
+  object-fit: cover; /* Preenche o espaço sem distorcer */
+}
+
+/* Conteúdo textual da notícia */
+.news-content {
+  padding: 1rem; /* Espaçamento interno */
+  display: flex; 
+  flex-direction: column; /* Texto empilhado verticalmente */
+  gap: 0.5rem; /* Espaço entre os elementos do texto */
+}
+
+.news-date {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  align-self: flex-start;
+  margin-bottom: 1rem;
+}
+
+.news-content h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+  line-height: 1.4;
+}
+
+.news-content p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* ============================= */
+/* ===== DEPOIMENTOS ============ */
+/* ============================= */
+.testimonials-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.testimonial {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  padding: 3rem 2.5rem;
+  border-radius: var(--border-radius-lg);
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 15px 35px var(--shadow-light);
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+.testimonial img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+  border: 4px solid var(--gold-light);
+  box-shadow: 0 8px 20px var(--shadow-light);
+}
+
+.testimonial h4 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.testimonial p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  font-style: italic;
+  position: relative;
+}
+
+.testimonial p::before {
+  content: '"';
+  font-size: 3rem;
+  color: var(--gold);
+  position: absolute;
+  top: -1rem;
+  left: -1.5rem;
+  font-family: Georgia, serif;
+}
+
+.testimonial:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px var(--shadow-medium);
+}
+/* ============================= */
+/* ===== FORMULÁRIO ============ */
+/* ============================= */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: var(--primary);
+  padding: 3rem;
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 15px 35px var(--shadow-light);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+form input, form textarea {
+  padding: 1rem 1.2rem;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--tertiary);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: var(--transition);
+  background: var(--secondary);
+  color: var(--text-primary);
+}
+
+form input:focus, form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+  background: var(--primary);
+}
+
+form button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  padding: 1.2rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+form button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+form button:hover::before {
+  left: 100%;
+}
+
+form button:hover {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(44, 90, 160, 0.3);
+}
+
+/* ============================= */
+/* ===== PAINEL ADMIN ========= */
+/* ============================= */
+#admin-form {
+  display: none;
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 3rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 20px 40px var(--shadow-medium);
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+}
+
+#admin-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+}
+
+/* Título dentro do painel admin */
+#admin-form h3 {
+  text-align: center; /* Centraliza texto */
+  margin-bottom: 1rem; /* Espaçamento abaixo */
+  color: var(--accent); /* Usa cor dourada */
+}
+
+/* Rótulos (labels) dos campos */
+#admin-form label {
+  font-weight: 500; /* Peso de fonte médio */
+  margin-bottom: 0.3rem; /* Espaço abaixo */
+}
+
+/* Campos de entrada dentro do painel */
+#admin-form input, #admin-form textarea {
+  padding: 0.8rem; /* Espaçamento interno */
+  border-radius: 6px; /* Bordas suaves */
+  border: 1px solid #ccc; /* Borda leve */
+  font-size: 1rem; /* Fonte legível */
+}
+
+/* Botão do painel admin */
+#admin-form button {
+  background: #b8922c; /* Tom dourado escuro */
+  color: #fff; /* Texto branco */
+  border: none; /* Sem borda */
+  cursor: pointer; /* Cursor de clique */
+  padding: 0.6rem; /* Espaçamento interno */
+  border-radius: 6px; /* Bordas arredondadas */
+  transition: 0.3s; /* Suaviza animações */
+}
+
+/* Efeito hover no botão do painel */
+#admin-form button:hover { 
+  background: #b8922c; /* Mantém a cor (poderia ser escurecida levemente) */
+}
+
+/* ============================= */
+/* ===== BOTÃO ADMIN FLUTUANTE = */
+/* ============================= */
+#admin-login-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #fff;
+  padding: 18px 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.8rem;
+  box-shadow: 0 8px 25px var(--shadow-medium);
+  z-index: 1001;
+  transition: var(--transition);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+#admin-login-icon:hover {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 12px 35px rgba(44, 90, 160, 0.4);
+}
+
+/* ============================= */
+/* ===== RODAPÉ (FOOTER) ======= */
+/* ============================= */
+footer {
+  text-align: center;
+  padding: 4rem 0 2rem;
+  background: linear-gradient(135deg, var(--text-primary), var(--accent-dark));
+  color: #fff;
+  margin-top: 4rem;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+
+footer .footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+footer .socials {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+footer .socials a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.4rem;
+  transition: var(--transition);
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+footer .socials a:hover {
+  color: var(--gold-light);
+  transform: translateY(-8px) scale(1.1);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+footer p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+/* ============================= */
+/* ===== RESPONSIVIDADE ======== */
+/* ============================= */
+
+/* Tablets e telas médias */
+@media (max-width: 1024px) {
+  header {
+    padding: 0 2rem;
+  }
+
+  header nav {
+    gap: 1.5rem;
+  }
+
+  header nav a {
+    font-size: 0.9rem;
+  }
+
+  .history-content {
+    gap: 3rem;
+  }
+
+  section > * {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+  }
+
+  .gallery-container {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  #news-container {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+/* Tablets pequenos */
+@media (max-width: 768px) {
+  header {
+    padding: 0 1.5rem;
+    height: 70px;
+  }
+
+  :root {
+    --header-height: 70px;
+  }
+
+  header .logo img {
+    width: 100px;
+  }
+
+  header nav {
+    display: none;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    position: absolute;
+    top: var(--header-height);
+    right: 0;
+    width: 280px;
+    padding: 2rem 1.5rem;
+    border-radius: 0 0 0 var(--border-radius);
+    box-shadow: 0 8px 25px var(--shadow-medium);
+    z-index: 999;
+  }
+
+  header nav a {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--tertiary);
+    font-size: 1rem;
+  }
+
+  header nav a:last-child {
+    border-bottom: none;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--text-primary);
+    transition: var(--transition);
+  }
+
+  .menu-toggle:hover {
+    color: var(--accent);
+  }
+
+  header nav.active {
+    display: flex;
+  }
+
+  .slider {
+    height: 70vh;
+  }
+
+  .slide img {
+    height: 70vh;
+  }
+
+  .history-content {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .history-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .stat-item {
+    padding: 1.5rem 1rem;
+  }
+
+  .stat-item h3 {
+    font-size: 2.2rem;
+  }
+
+  .stat-item p {
+    font-size: 0.95rem;
+  }
+
+  section {
+    padding: 4rem 0;
+  }
+
+  section > * {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  .gallery-container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .gallery-container img {
+    height: 250px;
+  }
+
+  #news-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .testimonial {
+    padding: 2rem 1.5rem;
+    margin: 0 1rem;
+  }
+
+  form {
+    padding: 2rem 1.5rem;
+    margin: 0 1rem;
+  }
+
+  #admin-form {
+    margin: 1rem;
+    padding: 2rem 1.5rem;
+  }
+
+  footer .socials {
+    gap: 1.5rem;
+  }
+
+  footer .socials a {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .slide-text {
+    padding: 1.5rem 2rem;
+    max-width: 95%;
+  }
+
+  .slide-text h2 {
+    font-size: 2.2rem;
+  }
+
+  .slide-text p {
+    font-size: 1.1rem;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  header {
+    padding: 0 1rem;
+    height: 60px;
+  }
+
+  :root {
+    --header-height: 60px;
+  }
+
+  header .logo img {
+    width: 80px;
+  }
+
+  header nav {
+    width: 100vw;
+    right: -1rem;
+    padding: 1.5rem 1rem;
+  }
+
+  .slider {
+    height: 60vh;
+  }
+
+  .slide img {
+    height: 60vh;
+  }
+
+  .history-stats {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .stat-item {
+    padding: 1.2rem 0.8rem;
+    text-align: center;
+  }
+
+  .stat-item h3 {
+    font-size: 1.8rem;
+  }
+
+  section {
+    padding: 3rem 0;
+  }
+
+  section > * {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .gallery-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .gallery-container img {
+    height: 200px;
+  }
+
+  .testimonial {
+    padding: 1.5rem 1rem;
+    margin: 0 0.5rem;
+  }
+
+  .testimonial img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .testimonial h4 {
+    font-size: 1.1rem;
+  }
+
+  .testimonial p {
+    font-size: 1rem;
+  }
+
+  form {
+    padding: 1.5rem 1rem;
+    margin: 0 0.5rem;
+    gap: 1rem;
+  }
+
+  form input, form textarea {
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  form button {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  #admin-form {
+    margin: 0.5rem;
+    padding: 1.5rem 1rem;
+  }
+
+  #admin-login-icon {
+    bottom: 15px;
+    right: 15px;
+    padding: 12px 14px;
+    font-size: 1.4rem;
+  }
+
+  footer {
+    padding: 3rem 0 1.5rem;
+  }
+
+  footer .socials {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  footer .socials a {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+    padding: 0 1rem;
+  }
+
+  .slide-text {
+    padding: 1rem 1.5rem;
+    max-width: 95%;
+  }
+
+  .slide-text h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .slide-text p {
+    font-size: 1rem;
+  }
+}
+
+/* Telas muito pequenas */
+@media (max-width: 320px) {
+  header {
+    padding: 0 0.5rem;
+  }
+
+  header .logo img {
+    width: 70px;
+  }
+
+  section > * {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .testimonial, form, #admin-form {
+    margin: 0 0.25rem;
+  }
+
+  .stat-item h3 {
+    font-size: 1.5rem;
+  }
+
+  .gallery-container img {
+    height: 180px;
+  }
+
+  .slide-text {
+    padding: 0.8rem 1rem;
+  }
+
+  .slide-text h2 {
+    font-size: 1.4rem;
+  }
+
+  .slide-text p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ============================= */
+/* ===== BOTÃO DELETAR (ADMIN) = */
+/* ============================= */
+.delete-btn {
+  position: absolute; /* Posicionado sobre o card */
+  top: 8px; /* Distância do topo */
+  right: 8px; /* Distância da direita */
+  background: #b8922c; /* Cor dourada escura */
+  border: none; /* Sem borda */
+  color: #fff; /* Texto branco */
+  border-radius: 50%; /* Botão circular */
+  cursor: pointer; /* Cursor de clique */
+  font-size: 1rem; /* Tamanho do ícone */
+  padding: 6px 8px; /* Espaçamento interno */
+  display: none; /* Oculto por padrão */
+  transition: 0.3s; /* Suaviza o efeito */
+}
+
+/* Efeito hover no botão deletar */
+.delete-btn:hover {
+  background: #927012; /* Escurece o botão */
+  transform: scale(1.1); /* Aumenta levemente */
+}
+
+/* Permite posicionar botão sobre cards */
+.news-item, .testimonial {
+  position: relative; 
+}
+
+/* Exibe o botão apenas quando ativado pelo JS (modo admin) */
+.news-item .delete-btn.active,
+.testimonial .delete-btn.active {
+  display: block;
+}
+
+/* Redefine estilo final do botão para aparência consistente */
+.delete-btn {
+  background: #927012; /* Dourado escuro */
+  color: #fff; /* Texto branco */
+  border: none; /* Sem borda */
+  border-radius: 50%; /* Circular */
+  width: 35px; /* Largura fixa */
+  height: 35px; /* Altura fixa */
+  display: flex; /* Centraliza ícone */
+  align-items: center;
+  justify-content: center;
+  cursor: pointer; /* Cursor de clique */
+  position: absolute; /* Sobreposto ao card */
+  top: 10px;
+  right: 10px;
+  font-size: 1rem; /* Tamanho do ícone */
+  transition: transform 0.3s, background 0.3s; /* Suaviza hover */
+}
+
+/* Efeito hover adicional no botão deletar */
+.delete-btn:hover {
+  background: #58440a; /* Dourado mais escuro */
+  transform: scale(1.1); /* Aumenta ligeiramente */
+}
+
+/* ============================= */
+/* ===== ANIMAÇÕES E MELHORIAS = */
+/* ============================= */
+
+/* Animação de entrada para seções */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 80px;
+    opacity: 1;
+  }
+}
+
+/* Efeito de scroll suave para elementos */
+.fade-in {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Melhorias na tipografia */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Botão com efeito ripple */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Estilo do botão fechar admin */
+#close-admin {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#close-admin:hover {
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+/* Efeito de loading suave */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Scroll personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--accent-dark), var(--gold-light));
+}
